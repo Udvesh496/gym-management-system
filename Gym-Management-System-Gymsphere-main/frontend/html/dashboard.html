@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymSphere - Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <i class="fas fa-dumbbell"></i>
+            GymSphere
+        </div>
+        <div class="nav-links">
+            <a href="../html/homepage.html" class="nav-link">
+                HOME
+            </a>
+            <a href="../html/homepage.html#about" class="nav-link">
+                ABOUT US
+            </a>
+            <a href="../html/homepage.html#courses" class="nav-link">
+                COURSES
+            </a>
+            <a href="dashboard.html" class="nav-link active">
+                PAGES
+            </a>
+        </div>
+        <div class="nav-right">
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Quick Actions Section -->
+        <div class="dashboard-bottom">
+            <div class="quick-actions">
+                <div class="section-header">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                </div>
+                <div class="actions-grid">
+                    <a href="members.html#add" class="action-btn" id="addMemberBtn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Add Member</span>
+                        <small>Register new gym member</small>
+                    </a>
+                    <a href="plans.html#add" class="action-btn" id="createPlanBtn">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Create Plan</span>
+                        <small>Add new membership plan</small>
+                    </a>
+                    <a href="equipment.html#add" class="action-btn" id="addEquipmentBtn">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Add Equipment</span>
+                        <small>Register new equipment</small>
+                    </a>
+                    <a href="trainers.html#add" class="action-btn" id="addTrainerBtn">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Add Trainer</span>
+                        <small>Register new trainer</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Loading...</span>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="notificationMessage"></span>
+    </div>
+
+    <script src="../js/dashboard-script.js"></script>
+</body>
+</html>

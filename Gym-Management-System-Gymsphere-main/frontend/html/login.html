@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FitPro Hub</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Welcome Back!</h1>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email/Phone Number</label>
+                <input type="text" id="email" name="email" placeholder="Enter Email/Phone Number" required>
+                <div id="emailError" class="error-message" style="display: none; color: #ff4d4d; font-size: 12px; margin-top: 5px;">
+                    Please enter your email or phone number
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                <div id="passwordError" class="error-message" style="display: none; color: #ff4d4d; font-size: 12px; margin-top: 5px;">
+                    Please enter your password
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">LOGIN</button>
+
+            <div class="signup-text">
+                Don't have an account? <a href="signuppage.html">Sign up</a>
+            </div>
+        </form>
+    </div>
+    <script defer src="../js/login.js"></script>
+</body>
+</html>

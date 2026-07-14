@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Trainers - Gym Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/trainers.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1>FitPro Hub</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="members.html" class="nav-item"><i class="fas fa-users"></i> Members</a>
+            <a href="trainers.html" class="nav-item active"><i class="fas fa-user-tie"></i> Trainers</a>
+            <a href="plans.html" class="nav-item"><i class="fas fa-clipboard-list"></i> Plans</a>
+            <a href="equipment.html" class="nav-item"><i class="fas fa-dumbbell"></i> Equipment</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <i class="fas fa-dumbbell logo-icon"></i>
+                <div class="header-title">
+                    <h1>Trainer Management</h1>
+                    <p>View and manage all gym trainers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search trainers...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <button class="add-btn" id="openAddTrainerModal">
+                <i class="fas fa-plus"></i>
+                <span>Add Trainer</span>
+            </button>
+        </div>
+
+        <div class="trainers-grid" id="trainersGrid">
+            <!-- Trainers will be loaded here -->
+            <div class="empty-state">
+                <i class="fas fa-user-tie"></i>
+                <p>No trainers found. Add your first trainer to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Trainer Modal -->
+    <div id="addTrainerModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2>Add New Trainer</h2>
+                <p>Fill in the details to add a new trainer</p>
+            </div>
+            <div class="form-container">
+                <form id="addTrainerForm">
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-user"></i> Personal Information</h3>
+                        <div class="form-group">
+                            <label for="addName">Full Name</label>
+                            <input type="text" id="addName" required placeholder="Enter trainer's full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="addEmail">Email Address</label>
+                            <input type="email" id="addEmail" required placeholder="Enter trainer's email">
+                        </div>
+                        <div class="form-group">
+                            <label for="addPhone">Phone Number</label>
+                            <input type="tel" id="addPhone" required placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" minlength="10" maxlength="10">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-certificate"></i> Professional Details</h3>
+                        <div class="form-group">
+                            <label for="addSpecialization">Specialization</label>
+                            <input type="text" id="addSpecialization" required placeholder="Enter specialization">
+                        </div>
+                        <div class="form-group">
+                            <label for="addExperience">Experience (years)</label>
+                            <input type="number" id="addExperience" min="0" max="50" required placeholder="Enter years of experience">
+                        </div>
+                        <div class="form-group">
+                            <label for="addSalary">Monthly Salary (₹)</label>
+                            <input type="number" id="addSalary" min="1000" step="1000" required placeholder="Enter monthly salary">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-clock"></i> Availability</h3>
+                        <div class="form-group">
+                            <label for="addTimeSlot">Preferred Time Slot</label>
+                            <select id="addTimeSlot" required>
+                                <option value="">Select Preferred Time Slot</option>
+                                <option value="Morning (6:00 AM - 9:00 AM)">Morning (6:00 AM - 9:00 AM)</option>
+                                <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
+                                <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="addMaxClients">Max Clients</label>
+                            <input type="number" id="addMaxClients" min="1" max="100" required placeholder="Enter maximum clients per day">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelAddTrainer">Cancel</button>
+                        <button type="submit" class="save-btn">Add Trainer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Trainer Modal -->
+    <div id="editTrainerModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h2>Edit Trainer</h2>
+                <p>Update the trainer details</p>
+            </div>
+            <div class="form-container">
+                <form id="editTrainerForm">
+                    <input type="hidden" id="editTrainerId">
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-user"></i> Personal Information</h3>
+                        <div class="form-group">
+                            <label for="editName">Full Name</label>
+                            <input type="text" id="editName" required placeholder="Enter trainer's full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="editEmail">Email Address</label>
+                            <input type="email" id="editEmail" required placeholder="Enter trainer's email">
+                        </div>
+                        <div class="form-group">
+                            <label for="editPhone">Phone Number</label>
+                            <input type="tel" id="editPhone" required placeholder="Enter 10-digit phone number" pattern="[0-9]{10}" minlength="10" maxlength="10">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-certificate"></i> Professional Details</h3>
+                        <div class="form-group">
+                            <label for="editSpecialization">Specialization</label>
+                            <input type="text" id="editSpecialization" required placeholder="Enter specialization">
+                        </div>
+                        <div class="form-group">
+                            <label for="editExperience">Experience (years)</label>
+                            <input type="number" id="editExperience" min="0" max="50" required placeholder="Enter years of experience">
+                        </div>
+                        <div class="form-group">
+                            <label for="editSalary">Monthly Salary (₹)</label>
+                            <input type="number" id="editSalary" min="10000" step="1000" required placeholder="Enter monthly salary">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-clock"></i> Availability</h3>
+                        <div class="form-group">
+                            <label for="editTimeSlot">Preferred Time Slot</label>
+                            <select id="editTimeSlot" required>
+                                <option value="">Select Preferred Time Slot</option>
+                                <option value="Morning (6:00 AM - 9:00 AM)">Morning (6:00 AM - 9:00 AM)</option>
+                                <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
+                                <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editMaxClients">Max Clients</label>
+                            <input type="number" id="editMaxClients" min="1" max="20" required placeholder="Enter maximum clients per day">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelEditTrainer">Cancel</button>
+                        <button type="submit" class="save-btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/trainers.js"></script>
+</body>
+</html>

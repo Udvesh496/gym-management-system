@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro Hub - Member Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/members.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1>FitPro Hub</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="members.html" class="nav-item active">
+                <i class="fas fa-users"></i> Members
+            </a>
+            <a href="trainers.html" class="nav-item">
+                <i class="fas fa-user-tie"></i> Trainers
+            </a>
+            <a href="plans.html" class="nav-item">
+                <i class="fas fa-clipboard-list"></i> Plans
+            </a>
+            <a href="equipment.html" class="nav-item">
+                <i class="fas fa-dumbbell"></i> Equipment
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <div class="header-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+            <div class="header-content">
+                <h1>Member Management</h1>
+                <p>View and manage all gym members</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- Add Customer Form (left side) -->
+            <div class="form-container">
+                <div class="section-title">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Add Customer</h2>
+                </div>
+                
+                <form id="customerForm" class="add-customer-form" novalidate>
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-user"></i>
+                            <h3>Personal Details</h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="Enter email address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter phone number" maxlength="10" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of Birth <span class="required">*</span></label>
+                                <input type="text" id="dob" name="dob" placeholder="dd-mm-yyyy" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-notes-medical"></i> Medical Information</h3>
+                        <div class="form-group">
+                            <label for="healthCondition">Health Condition</label>
+                            <select id="healthCondition" name="healthCondition">
+                                <option value="">Select a Health Condition</option>
+                                <option value="None">None</option>
+                                <option value="Diabetes">Diabetes</option>
+                                <option value="Hypertension">Hypertension</option>
+                                <option value="Asthma">Asthma</option>
+                                <option value="Heart Condition">Heart Condition</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-clipboard-list"></i> Plan Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="plan">Select a Plan <span class="required">*</span></label>
+                                <select id="plan" name="plan" required>
+                                    <option value="">Select a Plan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="trainer">Select Trainer</label>
+                                <select id="trainer" name="trainer">
+                                    <option value="">Select Trainer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="planStartDate">Plan Start Date <span class="required">*</span></label>
+                                <input type="date" id="planStartDate" name="planStartDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="planEndDate">Plan End Date <span class="required">*</span></label>
+                                <input type="date" id="planEndDate" name="planEndDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-clock"></i> Time Slot</h3>
+                        <div class="form-group">
+                            <label for="timeSlot">Preferred Time Slot <span class="required">*</span></label>
+                            <select id="timeSlot" name="timeSlot" required>
+                                <option value="">Select a Time Slot</option>
+                                <option value="6:00 AM – 7:00 AM">6:00 AM – 7:00 AM</option>
+                                <option value="7:00 AM – 8:00 AM">7:00 AM – 8:00 AM</option>
+                                <option value="8:00 AM – 9:00 AM">8:00 AM – 9:00 AM</option>
+                                <option value="5:00 PM – 6:00 PM">5:00 PM – 6:00 PM</option>
+                                <option value="6:00 PM – 7:00 PM">6:00 PM – 7:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-phone-alt"></i> Emergency Contact</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="emergencyName">Emergency Contact Name <span class="required">*</span></label>
+                                <input type="text" id="emergencyName" name="emergencyName" placeholder="Enter emergency contact name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="emergencyPhone">Emergency Contact Number <span class="required">*</span></label>
+                                <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="Enter emergency contact number" maxlength="10" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="emergencyRelation">Relationship with Emergency Contact <span class="required">*</span></label>
+                                <input type="text" id="emergencyRelation" name="emergencyRelation" placeholder="Enter relationship" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-user-plus"></i> Add Member
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Members List (right side) -->
+            <div class="members-container">
+                <div class="members-header">
+                    <h2>Members List</h2>
+                    <div class="members-controls">
+                        <div class="search-wrapper">
+                            <div class="search-container">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="search-input" placeholder="Search members by name...">
+                            </div>
+                            <div class="filter-container">
+                                <select id="memberFilter" class="filter-select">
+                                    <option value="all">All Members</option>
+                                    <option value="active">Active Members</option>
+                                    <option value="expired">Expired Members</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="members-grid" id="membersGrid">
+                    <!-- Member cards will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/members.js"></script>
+</body>
+</html>

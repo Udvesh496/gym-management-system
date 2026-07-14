@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymSphere - Your Perfect Fitness Partner</title>
+    <link rel="stylesheet" href="../css/homepage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .cta-button {
+            background-color: #9747FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #8A2BE2;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #1a1d21;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #ff69b4;
+            font-size: 24px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">GymSphere</div>
+        <nav>
+            <ul>
+                <li><a href="homepage.html" class="active">HOME</a></li>
+                <li><a href="#about">ABOUT US</a></li>
+                <li><a href="#courses">COURSES</a></li>
+                <li><a href="#" class="pages-link">PAGES</a></li>
+            </ul>
+        </nav>
+        <a href="login.html" class="cta-button">LET'S START</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SHAPE YOUR <span>PERFECT BODY</span></h1>
+            <p>A complete sphere for managing gym operations</p>
+            <a href="#courses" class="read-more">READ MORE</a>
+        </div>
+        <div class="curve-divider">
+            <div class="curve-dot"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>ABOUT <span>GymSphere</span></h2>
+            <p>At GymSphere, we are dedicated to helping you achieve your fitness goals. With state-of-the-art facilities, expert trainers, and a supportive community, we provide everything you need to succeed on your fitness journey.</p>
+            <p>Join our community of fitness enthusiasts and transform your life with our expert guidance and premium facilities.</p>
+            <a href="#" class="read-more">READ MORE</a>
+        </div>
+        <div class="about-image">
+            <img src="../images/bg.jpg" alt="Gym Training">
+            <div class="image-frame"></div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <h2>OUR <span>COURSES</span></h2>
+        <p class="section-desc">Specialized training programs designed to transform your fitness journey</p>
+        
+        <div class="courses-grid">
+            <div class="course-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>Trainers</h3>
+                <p>Work with trainers for personalized fitness plans.</p>
+            </div>
+            
+            <div class="course-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Slot Booking</h3>
+                <p>Books workout slots.</p>
+            </div>
+            
+            <div class="course-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Gym Equipment</h3>
+                <p>Access state-of-the-art gym equipment for all your fitness needs.</p>
+            </div>
+            
+            <div class="course-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Total Records of gym</h3>
+                <p>Track every single record of the gym.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@gymsphere.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2024 GymSphere. All rights reserved.</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const token = sessionStorage.getItem('token') || localStorage.getItem('token');
+        const userId = sessionStorage.getItem('userId') || localStorage.getItem('userId');
+        
+        // Add click handler for PAGES link
+        const pagesLink = document.querySelector('.pages-link');
+        if (pagesLink) {
+            pagesLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!token || !userId) {
+                    alert('Please login first to access the dashboard');
+                    window.location.href = 'login.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
